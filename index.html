@@ -1,0 +1,2623 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>新規事業提案書 — 福岡・九州の不動産価値を、アジア市場へ届ける</title>
+<meta name="description" content="福岡・九州の不動産価値をアジア市場へ届ける新規事業提案書">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================
+   CSS RESET & BASE
+   ============================ */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --bg-primary: #0a1628;
+  --bg-secondary: #0f1f38;
+  --bg-tertiary: #142847;
+  --gold: #c8a96e;
+  --gold-light: #e0c88a;
+  --gold-dim: rgba(200, 169, 110, 0.15);
+  --gold-border: rgba(200, 169, 110, 0.3);
+  --text-primary: #ffffff;
+  --text-secondary: #8ba3c7;
+  --text-muted: #5a7394;
+  --teal: #4ecdc4;
+  --coral: #e8837c;
+  --purple: #9b8ec4;
+  --card-bg: rgba(255, 255, 255, 0.04);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --slide-transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Noto Sans JP', 'Inter', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============================
+   SLIDE LAYOUT
+   ============================ */
+.slide {
+  min-height: 100vh;
+  width: 100%;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  padding: 60px 80px;
+  overflow: hidden;
+}
+
+.slide-inner {
+  max-width: 1200px;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+/* Slide backgrounds */
+.slide::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 0;
+}
+
+.slide::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
+  z-index: 1;
+}
+
+/* ============================
+   NAVIGATION
+   ============================ */
+.nav-dots {
+  position: fixed;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.nav-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.nav-dot::before {
+  content: attr(data-label);
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  white-space: nowrap;
+  font-size: 11px;
+  color: var(--text-secondary);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  background: var(--bg-secondary);
+  padding: 4px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--card-border);
+}
+
+.nav-dot:hover::before {
+  opacity: 1;
+}
+
+.nav-dot.active {
+  background: var(--gold);
+  transform: scale(1.3);
+  box-shadow: 0 0 12px rgba(200, 169, 110, 0.5);
+}
+
+.slide-counter {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--text-muted);
+  z-index: 1000;
+  letter-spacing: 2px;
+}
+
+.slide-counter .current {
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+/* ============================
+   TYPOGRAPHY
+   ============================ */
+.slide-number {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.slide-title {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.slide-title .accent {
+  color: var(--gold);
+}
+
+.slide-subtitle {
+  font-size: 18px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 40px;
+  max-width: 700px;
+  font-weight: 300;
+}
+
+.section-label {
+  display: inline-block;
+  padding: 6px 16px;
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-border);
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--gold);
+  letter-spacing: 2px;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+
+/* ============================
+   CARDS
+   ============================ */
+.card-grid {
+  display: grid;
+  gap: 20px;
+}
+
+.card-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.card-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.card-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 28px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card:hover {
+  border-color: var(--gold-border);
+  background: rgba(200, 169, 110, 0.05);
+  transform: translateY(-2px);
+}
+
+.card-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.card-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: var(--text-primary);
+}
+
+.card-value {
+  font-family: 'Inter', sans-serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 8px;
+  line-height: 1;
+}
+
+.card-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ============================
+   STAT CARDS (Slide 2)
+   ============================ */
+.stat-card {
+  text-align: center;
+  padding: 32px 20px;
+}
+
+.stat-number {
+  font-family: 'Inter', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-unit {
+  font-size: 16px;
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+.stat-label {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-top: 10px;
+  line-height: 1.5;
+}
+
+/* ============================
+   DISTANCE MAP (Slide 3)
+   ============================ */
+.distance-map {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.distance-map svg {
+  width: 100%;
+  height: auto;
+}
+
+.city-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.city-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.city-item:hover {
+  border-color: var(--gold-border);
+}
+
+.city-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+.city-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.city-time {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--gold-light);
+  margin-left: auto;
+}
+
+/* ============================
+   CHARTS
+   ============================ */
+.bar-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  height: 200px;
+  padding-top: 20px;
+  margin-top: 24px;
+}
+
+.bar-wrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  justify-content: flex-end;
+}
+
+.bar {
+  width: 100%;
+  max-width: 50px;
+  border-radius: 6px 6px 0 0;
+  transition: height 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.bar.gold { background: linear-gradient(180deg, var(--gold), #a08550); }
+.bar.teal { background: linear-gradient(180deg, var(--teal), #2ea89f); }
+.bar.purple { background: linear-gradient(180deg, var(--purple), #7a6daa); }
+
+.bar-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 10px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.bar-value {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-light);
+  margin-bottom: 6px;
+}
+
+/* ============================
+   FLOW DIAGRAM
+   ============================ */
+.flow-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 32px 0;
+  flex-wrap: wrap;
+}
+
+.flow-step {
+  padding: 20px 28px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  text-align: center;
+  min-width: 160px;
+  transition: all 0.3s ease;
+}
+
+.flow-step:hover {
+  border-color: var(--gold-border);
+  transform: translateY(-2px);
+}
+
+.flow-step.highlight {
+  background: var(--gold-dim);
+  border-color: var(--gold-border);
+}
+
+.flow-arrow {
+  font-size: 24px;
+  color: var(--gold);
+  padding: 0 12px;
+  flex-shrink: 0;
+}
+
+.flow-step-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.flow-step-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+
+/* ============================
+   TIMELINE (Slide 11)
+   ============================ */
+.timeline {
+  position: relative;
+  padding-left: 40px;
+  margin-top: 32px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(180deg, var(--gold), var(--teal), var(--purple));
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 36px;
+  padding: 24px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.timeline-item:hover {
+  border-color: var(--gold-border);
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -33px;
+  top: 28px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  background: var(--bg-primary);
+}
+
+.timeline-item:nth-child(2)::before { border-color: var(--teal); }
+.timeline-item:nth-child(3)::before { border-color: var(--purple); }
+
+.timeline-phase {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.timeline-item:nth-child(2) .timeline-phase { color: var(--teal); }
+.timeline-item:nth-child(3) .timeline-phase { color: var(--purple); }
+
+.timeline-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.timeline-tasks {
+  list-style: none;
+}
+
+.timeline-tasks li {
+  font-size: 14px;
+  color: var(--text-secondary);
+  padding: 4px 0;
+  padding-left: 18px;
+  position: relative;
+}
+
+.timeline-tasks li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+}
+
+/* ============================
+   KEY MESSAGE
+   ============================ */
+.key-message {
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--gold-light);
+  border-left: 3px solid var(--gold);
+  padding-left: 20px;
+  margin: 30px 0;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.key-message-card {
+  background: linear-gradient(135deg, var(--gold-dim), transparent);
+  border: 1px solid var(--gold-border);
+  border-radius: 12px;
+  padding: 28px 32px;
+  margin-bottom: 16px;
+  transition: all 0.3s ease;
+}
+
+.key-message-card:hover {
+  background: linear-gradient(135deg, rgba(200, 169, 110, 0.12), transparent);
+  transform: translateX(4px);
+}
+
+.key-message-card p {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.key-message-card .msg-number {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+/* ============================
+   PRICING TABLE (Slide 10)
+   ============================ */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.pricing-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 14px;
+  padding: 32px 24px;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.pricing-card.featured {
+  border-color: var(--gold-border);
+  background: var(--gold-dim);
+}
+
+.pricing-card.featured::before {
+  content: 'RECOMMENDED';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--bg-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  padding: 4px 14px;
+  border-radius: 10px;
+}
+
+.pricing-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--gold-border);
+}
+
+.pricing-model {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: var(--gold);
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.pricing-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.pricing-amount {
+  font-family: 'Inter', sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.pricing-range {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.pricing-features {
+  list-style: none;
+  text-align: left;
+}
+
+.pricing-features li {
+  font-size: 13px;
+  color: var(--text-secondary);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--card-border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pricing-features li:last-child { border-bottom: none; }
+
+.pricing-features li::before {
+  content: '✓';
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+/* ============================
+   COVER SLIDE
+   ============================ */
+#slide-1 {
+  position: relative;
+  justify-content: flex-end;
+  padding-bottom: 100px;
+}
+
+.cover-bg {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: 0;
+}
+
+.cover-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.35;
+}
+
+.cover-bg::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: linear-gradient(180deg,
+    rgba(10, 22, 40, 0.3) 0%,
+    rgba(10, 22, 40, 0.5) 40%,
+    rgba(10, 22, 40, 0.9) 80%,
+    rgba(10, 22, 40, 1) 100%
+  );
+}
+
+.cover-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+}
+
+.cover-badge {
+  display: inline-block;
+  padding: 8px 20px;
+  border: 1px solid var(--gold-border);
+  border-radius: 24px;
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  font-weight: 500;
+  margin-bottom: 32px;
+  background: rgba(200, 169, 110, 0.08);
+}
+
+.cover-title {
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.25;
+  margin-bottom: 24px;
+  letter-spacing: -1px;
+}
+
+.cover-title .line2 {
+  color: var(--gold);
+}
+
+.cover-desc {
+  font-size: 17px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 32px;
+  max-width: 600px;
+  font-weight: 300;
+}
+
+.cover-meta {
+  display: flex;
+  gap: 32px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.cover-meta span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ============================
+   TWO COLUMN LAYOUT
+   ============================ */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.two-col-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.two-col-visual {
+  position: relative;
+}
+
+.two-col-visual img {
+  width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* ============================
+   EXPANSION DIAGRAM (Slide 5)
+   ============================ */
+.expansion-diagram {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  margin-top: 28px;
+}
+
+.expansion-col {
+  flex: 1;
+  padding: 28px;
+  border-radius: 12px;
+}
+
+.expansion-col.current {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+}
+
+.expansion-col.arrow {
+  flex: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+}
+
+.expansion-col.arrow svg {
+  width: 40px;
+  height: 40px;
+  color: var(--gold);
+}
+
+.expansion-col.future {
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-border);
+}
+
+.expansion-col h3 {
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+
+.expansion-col.current h3 { color: var(--text-secondary); }
+.expansion-col.future h3 { color: var(--gold); }
+
+.expansion-list {
+  list-style: none;
+}
+
+.expansion-list li {
+  font-size: 14px;
+  padding: 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+}
+
+.expansion-list li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.expansion-col.current .expansion-list li::before {
+  background: var(--text-muted);
+}
+
+.expansion-col.future .expansion-list li::before {
+  background: var(--gold);
+}
+
+/* ============================
+   ENHANCED EXPANSION CARDS (Slide 5)
+   ============================ */
+.expansion-showcase {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 28px;
+}
+
+.exp-card {
+  position: relative;
+  border-radius: 14px;
+  padding: 24px 20px;
+  overflow: hidden;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: default;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+}
+
+.exp-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  border-radius: 14px 14px 0 0;
+}
+
+.exp-card:nth-child(1)::before { background: linear-gradient(90deg, #c8a96e, #e0c88a); }
+.exp-card:nth-child(2)::before { background: linear-gradient(90deg, #4ecdc4, #7de8e2); }
+.exp-card:nth-child(3)::before { background: linear-gradient(90deg, #9b8ec4, #bfb4dd); }
+.exp-card:nth-child(4)::before { background: linear-gradient(90deg, #e8837c, #f0ada8); }
+.exp-card:nth-child(5)::before { background: linear-gradient(90deg, #6ec8b0, #8edbc8); }
+.exp-card:nth-child(6)::before { background: linear-gradient(90deg, #c89b6e, #dbb88a); }
+.exp-card:nth-child(7)::before { background: linear-gradient(90deg, #6e8ec8, #8ab0e0); }
+.exp-card:nth-child(8)::before { background: linear-gradient(90deg, #c86e9b, #e08ab0); }
+
+.exp-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold-border);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+}
+
+.exp-card-icon {
+  font-size: 32px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.exp-card-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  line-height: 1.4;
+}
+
+.exp-card-example {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.exp-card-metric {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.exp-card-metric-bar {
+  flex: 1;
+  height: 4px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.exp-card-metric-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0%;
+}
+
+.exp-card:nth-child(1) .exp-card-metric-fill { background: var(--gold); }
+.exp-card:nth-child(2) .exp-card-metric-fill { background: var(--teal); }
+.exp-card:nth-child(3) .exp-card-metric-fill { background: var(--purple); }
+.exp-card:nth-child(4) .exp-card-metric-fill { background: var(--coral); }
+.exp-card:nth-child(5) .exp-card-metric-fill { background: #6ec8b0; }
+.exp-card:nth-child(6) .exp-card-metric-fill { background: #c89b6e; }
+.exp-card:nth-child(7) .exp-card-metric-fill { background: #6e8ec8; }
+.exp-card:nth-child(8) .exp-card-metric-fill { background: #c86e9b; }
+
+.exp-card-metric-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.exp-visual-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.exp-visual-img {
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  height: 180px;
+}
+
+.exp-visual-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+  transition: opacity 0.4s ease, transform 0.6s ease;
+}
+
+.exp-visual-img:hover img {
+  opacity: 0.9;
+  transform: scale(1.03);
+}
+
+.exp-visual-img .img-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 16px;
+  background: linear-gradient(transparent, rgba(10,22,40,0.9));
+}
+
+.exp-visual-img .img-overlay span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gold-light);
+}
+
+@media (max-width: 1024px) {
+  .expansion-showcase { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .expansion-showcase { grid-template-columns: 1fr; }
+  .exp-visual-row { grid-template-columns: 1fr; }
+}
+
+/* ============================
+   ENHANCED AI SLIDE (Slide 8)
+   ============================ */
+.ai-demo-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+  margin-top: 24px;
+}
+
+.ai-demo-visual {
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid var(--card-border);
+}
+
+.ai-demo-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.ai-demo-visual .demo-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: rgba(78, 205, 196, 0.15);
+  border: 1px solid rgba(78, 205, 196, 0.4);
+  color: var(--teal);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  padding: 5px 12px;
+  border-radius: 6px;
+}
+
+.ai-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.ai-metric-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-metric-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+}
+
+.ai-metric-card:nth-child(1)::after { background: var(--teal); }
+.ai-metric-card:nth-child(2)::after { background: var(--gold); }
+.ai-metric-card:nth-child(3)::after { background: var(--purple); }
+.ai-metric-card:nth-child(4)::after { background: var(--coral); }
+
+.ai-metric-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--gold-border);
+}
+
+.ai-metric-icon {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.ai-metric-value {
+  font-family: 'Inter', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.ai-metric-card:nth-child(1) .ai-metric-value { color: var(--teal); }
+.ai-metric-card:nth-child(2) .ai-metric-value { color: var(--gold); }
+.ai-metric-card:nth-child(3) .ai-metric-value { color: var(--purple); }
+.ai-metric-card:nth-child(4) .ai-metric-value { color: var(--coral); }
+
+.ai-metric-label {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.ai-comparison {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  margin-top: 20px;
+  align-items: stretch;
+}
+
+.ai-comp-box {
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+}
+
+.ai-comp-box.manual {
+  background: rgba(232, 131, 124, 0.05);
+  border-color: rgba(232, 131, 124, 0.2);
+}
+
+.ai-comp-box.ai {
+  background: rgba(78, 205, 196, 0.05);
+  border-color: rgba(78, 205, 196, 0.2);
+}
+
+.ai-comp-box h4 {
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+.ai-comp-box.manual h4 { color: var(--coral); }
+.ai-comp-box.ai h4 { color: var(--teal); }
+
+.ai-comp-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 0;
+  font-size: 13px;
+  color: var(--text-secondary);
+  border-bottom: 1px solid var(--card-border);
+}
+
+.ai-comp-item:last-child { border-bottom: none; }
+
+.ai-comp-item .val {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+}
+
+.ai-comp-box.manual .val { color: var(--coral); }
+.ai-comp-box.ai .val { color: var(--teal); }
+
+.ai-comp-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  font-size: 28px;
+  color: var(--teal);
+  animation: pulseRight 2s ease-in-out infinite;
+}
+
+.ai-output-preview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.ai-output-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.ai-output-card:hover {
+  border-color: rgba(78, 205, 196, 0.4);
+  transform: translateY(-2px);
+}
+
+.ai-output-icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.ai-output-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.ai-output-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+@media (max-width: 1024px) {
+  .ai-demo-container { grid-template-columns: 1fr; }
+  .ai-comparison { grid-template-columns: 1fr; }
+  .ai-comp-arrow { transform: rotate(90deg); padding: 10px 0; }
+  .ai-output-preview { grid-template-columns: 1fr; }
+}
+
+/* ============================
+   TRANSFORM DIAGRAM (Slide 6)
+   ============================ */
+.transform-container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0;
+  align-items: center;
+  margin-top: 36px;
+}
+
+.transform-box {
+  padding: 32px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.transform-box.before {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+}
+
+.transform-box.after {
+  background: var(--gold-dim);
+  border: 1px solid var(--gold-border);
+}
+
+.transform-box h3 {
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+}
+
+.transform-box.before h3 { color: var(--text-muted); }
+.transform-box.after h3 { color: var(--gold); }
+
+.transform-box p {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.8;
+}
+
+.transform-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.transform-arrow-icon {
+  font-size: 36px;
+  color: var(--gold);
+  animation: pulseRight 2s ease-in-out infinite;
+}
+
+@keyframes pulseRight {
+  0%, 100% { transform: translateX(0); opacity: 0.6; }
+  50% { transform: translateX(8px); opacity: 1; }
+}
+
+/* ============================
+   MODEL DETAIL (Slides 7-9)
+   ============================ */
+.model-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.model-badge {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--bg-primary);
+  flex-shrink: 0;
+}
+
+.model-badge.a { background: linear-gradient(135deg, var(--gold), var(--gold-light)); }
+.model-badge.b { background: linear-gradient(135deg, var(--teal), #7de8e2); }
+.model-badge.c { background: linear-gradient(135deg, var(--purple), #bfb4dd); }
+
+.model-features {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.feature-item {
+  padding: 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+  border-color: var(--gold-border);
+  transform: translateY(-2px);
+}
+
+.feature-item h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.feature-item p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* ============================
+   DONUT CHART (Slide 10)
+   ============================ */
+.revenue-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 24px;
+  margin-bottom: 16px;
+}
+
+.donut-chart {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  flex-shrink: 0;
+}
+
+.donut-chart svg {
+  transform: rotate(-90deg);
+}
+
+.donut-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+
+.donut-center .value {
+  font-family: 'Inter', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.donut-center .label {
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.legend-color {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.legend-percentage {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-left: auto;
+  padding-left: 12px;
+}
+
+/* ============================
+   SUMMARY SLIDE
+   ============================ */
+.summary-cta {
+  text-align: center;
+  margin-top: 48px;
+  padding: 40px;
+  background: linear-gradient(135deg, var(--gold-dim), transparent);
+  border: 1px solid var(--gold-border);
+  border-radius: 16px;
+}
+
+.summary-cta h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.summary-cta p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ============================
+   ANIMATIONS
+   ============================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.fade-up-delay-1 { transition-delay: 0.1s; }
+.fade-up-delay-2 { transition-delay: 0.2s; }
+.fade-up-delay-3 { transition-delay: 0.3s; }
+.fade-up-delay-4 { transition-delay: 0.4s; }
+
+/* ============================
+   GEOMETRIC DECORATIONS
+   ============================ */
+.geo-circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--gold-border);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.geo-circle.c1 { width: 300px; height: 300px; top: -100px; right: -100px; }
+.geo-circle.c2 { width: 200px; height: 200px; bottom: -80px; left: -60px; }
+.geo-circle.c3 { width: 150px; height: 150px; top: 40%; right: 5%; }
+
+.geo-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-border), transparent);
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+@media (max-width: 1024px) {
+  .slide { padding: 40px; }
+  .cover-title { font-size: 38px; }
+  .slide-title { font-size: 32px; }
+  .two-col { grid-template-columns: 1fr; gap: 32px; }
+  .card-grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+  .model-features { grid-template-columns: 1fr; }
+  .expansion-diagram { flex-direction: column; }
+  .expansion-col.arrow { transform: rotate(90deg); padding: 16px 0; }
+  .transform-container { grid-template-columns: 1fr; }
+  .transform-arrow { transform: rotate(90deg); padding: 16px 0; }
+}
+
+@media (max-width: 768px) {
+  .slide { padding: 30px 20px; }
+  .cover-title { font-size: 28px; }
+  .slide-title { font-size: 26px; }
+  .nav-dots { display: none; }
+  .card-grid-2, .card-grid-3, .card-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .city-list { grid-template-columns: 1fr; }
+  .bar-chart { gap: 10px; }
+  .stat-number { font-size: 36px; }
+  .cover-meta { flex-direction: column; gap: 8px; }
+  .flow-diagram { flex-direction: column; }
+  .flow-arrow { transform: rotate(90deg); }
+  .revenue-visual { flex-direction: column; }
+}
+
+/* ============================
+   PRINT STYLES
+   ============================ */
+@media print {
+  .nav-dots, .slide-counter { display: none; }
+  .slide {
+    page-break-after: always;
+    min-height: auto;
+    padding: 40px;
+  }
+  .fade-up { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============================
+     NAVIGATION DOTS
+     ============================ -->
+<nav class="nav-dots" id="navDots">
+  <button class="nav-dot active" data-slide="1" data-label="表紙"></button>
+  <button class="nav-dot" data-slide="2" data-label="提案の背景"></button>
+  <button class="nav-dot" data-slide="3" data-label="アジアのゲートウェイ"></button>
+  <button class="nav-dot" data-slide="4" data-label="市場機会"></button>
+  <button class="nav-dot" data-slide="5" data-label="強みと拡張可能性"></button>
+  <button class="nav-dot" data-slide="6" data-label="事業コンセプト"></button>
+  <button class="nav-dot" data-slide="7" data-label="モデルA"></button>
+  <button class="nav-dot" data-slide="8" data-label="モデルB"></button>
+  <button class="nav-dot" data-slide="9" data-label="モデルC"></button>
+  <button class="nav-dot" data-slide="10" data-label="収益モデル"></button>
+  <button class="nav-dot" data-slide="11" data-label="ロードマップ"></button>
+  <button class="nav-dot" data-slide="12" data-label="まとめ"></button>
+</nav>
+
+<div class="slide-counter">
+  <span class="current" id="currentSlide">01</span> / 12
+</div>
+
+
+<!-- ============================
+     SLIDE 1: 表紙
+     ============================ -->
+<section class="slide" id="slide-1">
+  <div class="cover-bg">
+    <img src="images/fukuoka_skyline.png" alt="福岡市スカイライン">
+  </div>
+  <div class="cover-content">
+    <div class="cover-badge fade-up">新規事業提案書 2026</div>
+    <h1 class="cover-title fade-up fade-up-delay-1">
+      福岡・九州の不動産価値を、<br>
+      <span class="line2">アジア市場へ届ける。</span>
+    </h1>
+    <p class="cover-desc fade-up fade-up-delay-2">
+      不動産広告をつくる会社から、不動産価値を市場に接続する会社へ。<br>
+      制作受託の枠を超え、販売戦略・海外展開・DX支援へと事業領域を拡張する。
+    </p>
+    <div class="cover-meta fade-up fade-up-delay-3">
+      <span>📅 2026年4月</span>
+      <span>📋 社内向け事業提案</span>
+      <span>🔒 CONFIDENTIAL</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================
+     SLIDE 2: 提案の背景
+     ============================ -->
+<section class="slide" id="slide-2">
+  <div class="geo-circle c1"></div>
+  <div class="geo-circle c2"></div>
+  <div class="slide-inner">
+    <div class="slide-number fade-up">SECTION 01</div>
+    <h2 class="slide-title fade-up fade-up-delay-1">提案の背景</h2>
+    <p class="slide-subtitle fade-up fade-up-delay-2">
+      不動産市場を取り巻く環境は急速に変化しています。<br>
+      国際化、デジタルシフト、都市再開発——<br>
+      いま、不動産広告会社に求められる役割が進化しています。
+    </p>
+
+    <div class="card-grid card-grid-4 fade-up fade-up-delay-3">
+      <div class="card stat-card">
+        <div class="stat-number" data-count="3687">0</div>
+        <div class="stat-unit">万人</div>
+        <div class="stat-label">訪日外国人数<br>（2025年度）</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-number" data-count="4.8">0</div>
+        <div class="stat-unit">兆円</div>
+        <div class="stat-label">海外投資家による<br>日本不動産投資額</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-number" data-count="70">0</div>
+        <div class="stat-unit">棟以上</div>
+        <div class="stat-label">天神・博多エリア<br>再開発計画</div>
+      </div>
+      <div class="card stat-card">
+        <div class="stat-number" data-count="162">0</div>
+        <div class="stat-unit">万人</div>
+        <div class="stat-label">福岡市人口<br>（政令市No.1増加率）</div>
+      </div>
+    </div>
+
+    <div class="key-message fade-up fade-up-delay-4">
+      この変化の波を、事業成長のチャンスに変える。
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================
+     SLIDE 3: 福岡がアジアのゲートウェイとして注目される理由
+     ============================ -->
+<section class="slide" id="slide-3">
+  <div class="geo-circle c3"></div>
+  <div class="slide-inner">
+    <div class="slide-number fade-up">SECTION 02</div>
+    <h2 class="slide-title fade-up fade-up-delay-1">
+      福岡がアジアの<span class="accent">ゲートウェイ</span>として<br>注目される理由
+    </h2>
+    <p class="slide-subtitle fade-up fade-up-delay-2">
+      地理的優位性と大規模都市再開発が、福岡をアジアと日本をつなぐ最前線に位置づけています。
+    </p>
+
+    <div class="two-col fade-up fade-up-delay-3">
+      <div>
+        <div class="section-label">地理的近接性</div>
+        <div class="city-list">
+          <div class="city-item">
+            <div class="city-dot"></div>
+            <span class="city-name">🇰🇷 ソウル</span>
+            <span class="city-time">約1.5h</span>
+          </div>
+          <div class="city-item">
+            <div class="city-dot"></div>
+            <span class="city-name">🇨🇳 上海</span>
+            <span class="city-time">約2.0h</span>
+          </div>
+          <div class="city-item">
+            <div class="city-dot"></div>
+            <span class="city-name">🇹🇼 台北</span>
+            <span class="city-time">約2.5h</span>
+          </div>
+          <div class="city-item">
+            <div class="city-dot"></div>
+            <span class="city-name">🇭🇰 香港</span>
+            <span class="city-time">約3.0h</span>
+          </div>
+          <div class="city-item">
+            <div class="city-dot"></div>
+            <span class="city-name">🇸🇬 シンガポール</span>
+            <span class="city-time">約5.5h</span>
+          </div>
+          <div class="city-item">
+            <div class="city-dot"></div>
+            <span class="city-name">🇻🇳 ハノイ</span>
+            <span class="city-time">約4.5h</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">都市再開発プロジェクト</div>
+        <div class="card" style="margin-bottom: 14px;">
+          <div class="card-title">天神ビッグバン</div>
+          <div class="card-desc">
+            天神エリア約80haを対象に、30棟以上のビル建替えを推進。<br>
+            延床面積<strong style="color: var(--gold);">1.7倍</strong>、雇用者数<strong style="color: var(--gold);">2.4倍</strong>の都市成長を見込む。
+          </div>
+        </div>
+        <div class="card" style="margin-bottom: 14px;">
+          <div class="card-title">博多コネクティッド</div>
+          <div class="card-desc">
+            博多駅周辺の国際競争力強化プロジェクト。<br>
+            容積率緩和により<strong style="color: var(--gold);">40棟以上</strong>のビル建替えを促進。
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">国家戦略特区</div>
+          <div class="card-desc">
+            規制緩和によるスタートアップ集積・都市開発の加速。<br>
+            グローバル対応の<strong style="color: var(--gold);">MICE施設</strong>整備。
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================
+     SLIDE 4: 不動産広告会社にとっての市場機会
+     ============================ -->
+<section class="slide" id="slide-4">
+  <div class="geo-circle c1"></div>
+  <div class="slide-inner">
+    <div class="slide-number fade-up">SECTION 03</div>
+    <h2 class="slide-title fade-up fade-up-delay-1">
+      不動産広告会社にとっての<br><span class="accent">市場機会</span>
+    </h2>
+    <p class="slide-subtitle fade-up fade-up-delay-2">
+      海外投資家の需要増加、デベロッパーの海外販売ニーズ、デジタル化の波——<br>
+      従来の「制作力」を「市場にリーチする力」に変える大きなチャンスが到来しています。
+    </p>
+
+    <div class="two-col fade-up fade-up-delay-3">
+      <div>
+        <div class="card-grid" style="grid-template-columns: 1fr; gap: 14px;">
+          <div class="card">
+            <div class="card-icon">🌏</div>
+            <div class="card-title">海外投資家向け販売ツール不足</div>
+            <div class="card-desc">英語・中国語・韓国語対応の質の高い販売ツールを制作できる会社が圧倒的に不足。需要に対して供給が追いついていない。</div>
+          </div>
+          <div class="card">
+            <div class="card-icon">📈</div>
+            <div class="card-title">デベロッパーの海外販売ニーズ急増</div>
+            <div class="card-desc">主要デベロッパーの多くが海外販売チャネルの構築を模索中。海外展示会への出展、海外エージェント活用が増加。</div>
+          </div>
+          <div class="card">
+            <div class="card-icon">🔄</div>
+            <div class="card-title">「つくる」から「届ける」への需要変化</div>
+            <div class="card-desc">物件パンフレットを印刷するだけでなく、デジタルで海外に直接リーチする仕組みが求められている。</div>
+          </div>
+          <div class="card">
+            <div class="card-icon">⚡</div>
+            <div class="card-title">DX推進による市場変革</div>
+            <div class="card-desc">販売プロセスのDXにより、AI、VR、データ分析を活用した新しい販売手法への転換が加速。</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">海外投資家の日本不動産投資推移</div>
+        <div class="bar-chart" id="investmentChart">
+          <div class="bar-wrapper">
+            <div class="bar-value">2.1兆</div>
+            <div class="bar gold" data-height="35" style="height: 0%;"></div>
+            <div class="bar-label">2021</div>
+          </div>
+          <div class="bar-wrapper">
+            <div class="bar-value">2.8兆</div>
+            <div class="bar gold" data-height="47" style="height: 0%;"></div>
+            <div class="bar-label">2022</div>
+          </div>
+          <div class="bar-wrapper">
+            <div class="bar-value">3.5兆</div>
+            <div class="bar gold" data-height="58" style="height: 0%;"></div>
+            <div class="bar-label">2023</div>
+          </div>
+          <div class="bar-wrapper">
+            <div class="bar-value">4.2兆</div>
+            <div class="bar teal" data-height="70" style="height: 0%;"></div>
+            <div class="bar-label">2024</div>
+          </div>
+          <div class="bar-wrapper">
+            <div class="bar-value">4.8兆</div>
+            <div class="bar teal" data-height="80" style="height: 0%;"></div>
+            <div class="bar-label">2025</div>
+          </div>
+          <div class="bar-wrapper">
+            <div class="bar-value">5.5兆</div>
+            <div class="bar purple" data-height="92" style="height: 0%;"></div>
+            <div class="bar-label">2026<br>(予測)</div>
+          </div>
+        </div>
+        <p style="text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 12px;">※数値はイメージです</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================
+     SLIDE 5: 現在の強みと拡張可能性
+     ============================ -->
+<section class="slide" id="slide-5">
+  <div class="geo-circle c2"></div>
+  <div class="slide-inner">
+    <div class="slide-number fade-up">SECTION 04</div>
+    <h2 class="slide-title fade-up fade-up-delay-1">
+      現在の強みと<span class="accent">拡張可能性</span>
+    </h2>
+    <p class="slide-subtitle fade-up fade-up-delay-2">
+      これまで培ってきた不動産広告の専門性は、新しい事業領域への強固な基盤です。<br>
+      「制作力」を核に、事業の射程を大きく広げることができます。
+    </p>
+
+    <!-- 現在の強み（コンパクト表示） -->
+    <div class="fade-up fade-up-delay-2" style="margin-bottom: 24px;">
+      <div class="section-label">CURRENT — 現在の強み</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px;">
+        <span style="padding: 6px 16px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; font-size: 13px; color: var(--text-secondary);">📄 パンフレット・チラシ制作</span>
+        <span style="padding: 6px 16px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; font-size: 13px; color: var(--text-secondary);">🏗️ 模型・CG・3Dパース</span>
+        <span style="padding: 6px 16px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; font-size: 13px; color: var(--text-secondary);">🎬 販売動画・映像</span>
+        <span style="padding: 6px 16px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; font-size: 13px; color: var(--text-secondary);">🌐 Webサイト・LP</span>
+        <span style="padding: 6px 16px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; font-size: 13px; color: var(--text-secondary);">📊 マーケティング知見</span>
+        <span style="padding: 6px 16px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 20px; font-size: 13px; color: var(--text-secondary);">🤝 デベロッパーとの信頼</span>
+      </div>
+    </div>
+
+    <!-- 拡張領域（ビジュアルリッチカード） -->
+    <div class="section-label fade-up fade-up-delay-3" style="color: var(--gold);">▼ FUTURE — 拡張領域</div>
+    <div class="expansion-showcase fade-up fade-up-delay-3" id="expansionCards">
+      <div class="exp-card">
+        <div class="exp-card-icon">🌏</div>
+        <div class="exp-card-title">多言語対応<br>海外マーケティング</div>
+        <div class="exp-card-example">英語・中国語・韓国語の販売資料を一括制作。海外ポータルサイトへの掲載代行。</div>
+        <div class="exp-card-metric">
+          <div class="exp-card-metric-bar"><div class="exp-card-metric-fill" data-width="85"></div></div>
+          <div class="exp-card-metric-label">需要 85%</div>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">🤖</div>
+        <div class="exp-card-title">AI活用<br>コンテンツ自動生成</div>
+        <div class="exp-card-example">物件写真＋間取りを入力 → キャッチコピー・説明文・SNS投稿を瞬時に生成。</div>
+        <div class="exp-card-metric">
+          <div class="exp-card-metric-bar"><div class="exp-card-metric-fill" data-width="90"></div></div>
+          <div class="exp-card-metric-label">成長性 90%</div>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">🖱️</div>
+        <div class="exp-card-title">インタラクティブ<br>販売ツール開発</div>
+        <div class="exp-card-example">タッチ操作で階数・間取りタイプを選択、リアルタイムで価格・眺望をシミュレーション。</div>
+        <div class="exp-card-metric">
+          <div class="exp-card-metric-bar"><div class="exp-card-metric-fill" data-width="75"></div></div>
+          <div class="exp-card-metric-label">需要 75%</div>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">🥽</div>
+        <div class="exp-card-title">VR/AR<br>ショールーム構築</div>
+        <div class="exp-card-example">ヘッドセットで完成前の物件内覧を体験。海外から現地に行かずに購入判断が可能。</div>
+        <div class="exp-card-metric">
+          <div class="exp-card-metric-bar"><div class="exp-card-metric-fill" data-width="80"></div></div>
+          <div class="exp-card-metric-label">注目度 80%</div>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">🧭</div>
+        <div class="exp-card-title">販売戦略<br>コンサルティング</div>
+        <div class="exp-card-example">ターゲット市場選定、価格戦略、チャネル最適化まで。「つくる」から「売れる仕組み」へ。</div>
+        <div class="exp-card-metric">
+          <div class="exp-card-metric-bar"><div class="exp-card-metric-fill" data-width="70"></div></div>
+          <div class="exp-card-metric-label">差別化 70%</div>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">🏙️</div>
+        <div class="exp-card-title">エリアブランディング<br>戦略立案</div>
+        <div class="exp-card-example">「天神」「博多」「大濠」など、エリアそのものの投資価値をストーリーとして発信。</div>
+        <div class="exp-card-metric">
+          <div class="exp-card-metric-bar"><div class="exp-card-metric-fill" data-width="88"></div></div>
+          <div class="exp-card-metric-label">独自性 88%</div>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">🖥️</div>
+        <div class="exp-card-title">販売センター<br>DX設計・運用</div>
+        <div class="exp-card-example">大型タッチパネル、デジタルサイネージ、来場者データ分析を統合した次世代販売拠点。</div>
+        <div class="exp-card-metric">
+          <div class="exp-card-metric-bar"><div class="exp-card-metric-fill" data-width="82"></div></div>
+          <div class="exp-card-metric-label">市場性 82%</div>
+        </div>
+      </div>
+      <div class="exp-card">
+        <div class="exp-card-icon">🤝</div>
+        <div class="exp-card-title">海外エージェント<br>ネットワーク構築</div>
+        <div class="exp-card-example">台北・上海・シンガポール等の不動産エージェントと提携し、販売チャネルを確保。</div>
+        <div class="exp-card-metric">
+          <div class="exp-card-metric-bar"><div class="exp-card-metric-fill" data-width="65"></div></div>
+          <div class="exp-card-metric-label">ポテンシャル 65%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ビジュアル画像行 -->
+    <div class="exp-visual-row fade-up fade-up-delay-4">
+      <div class="exp-visual-img">
+        <img src="images/vr_realestate.png" alt="VR不動産体験">
+        <div class="img-overlay">
+          <span>🥽 VR/AR ショールーム体験イメージ</span>
+        </div>
+      </div>
+      <div class="exp-visual-img">
+        <img src="images/sales_center_dx.png" alt="販売センターDX">
+        <div class="img-overlay">
+          <span>🖥️ 次世代デジタル販売センター</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="key-message fade-up fade-up-delay-4" style="margin-top: 24px;">
+      制作受託から、販売戦略・海外展開・DX支援へ拡張する。
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================
+     SLIDE 6: 新しい事業コンセプト
+     ============================ -->
+<section class="slide" id="slide-6">
+  <div class="slide-inner">
+    <div class="slide-number fade-up">SECTION 05</div>
+    <h2 class="slide-title fade-up fade-up-delay-1">
+      新しい事業コンセプト
+    </h2>
+    <p class="slide-subtitle fade-up fade-up-delay-2">
+      私たちが目指すのは、不動産の「制作会社」から「価値接続プラットフォーム」への進化です。
+    </p>
+
+    <div class="transform-container fade-up fade-up-delay-3">
+      <div class="transform-box before">
+        <h3>BEFORE</h3>
+        <p>
+          物件を売るための<br>広告をつくる<br><br>
+          <span style="font-size: 14px; color: var(--text-secondary); font-weight: 400;">
+            制作受託中心<br>
+            国内市場のみ<br>
+            アナログ中心の納品
+          </span>
+        </p>
+      </div>
+
+      <div class="transform-arrow">
+        <span class="transform-arrow-icon">→</span>
+      </div>
+
+      <div class="transform-box after">
+        <h3>AFTER</h3>
+        <p>
+          都市の価値を<br>市場に接続する<br><br>
+          <span style="font-size: 14px; color: var(--text-secondary); font-weight: 400;">
+            販売戦略の提案<br>
+            アジア市場への展開<br>
+            デジタル・AI活用
+          </span>
+        </p>
+      </div>
+    </div>
+
+    <div class="two-col fade-up fade-up-delay-4" style="margin-top: 40px;">
+      <div class="two-col-visual">
+        <img src="images/digital_network.png" alt="アジアネットワーク" style="opacity: 0.85;">
+      </div>
+      <div>
+        <div class="key-message" style="margin-top: 0;">
+          福岡・九州の不動産価値を、アジア市場に翻訳する。
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="flow-step" style="text-align: left;">
+            <div class="flow-step-title" style="color: var(--gold);">事業モデルA</div>
+            <div class="flow-step-desc" style="font-size: 13px;">海外向け不動産販売ツール制作</div>
+          </div>
+          <div class="flow-step" style="text-align: left;">
+            <div class="flow-step-title" style="color: var(--teal);">事業モデルB</div>
+            <div class="flow-step-desc" style="font-size: 13px;">AI不動産販売ツール生成サービス</div>
+          </div>
+          <div class="flow-step" style="text-align: left;">
+            <div class="flow-step-title" style="color: var(--purple);">事業モデルC</div>
+            <div class="flow-step-desc" style="font-size: 13px;">販売センターDX・エリア価値ブランディング</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================
+     SLIDE 7: 事業モデルA
+     ============================ -->
+<section class="slide" id="slide-7">
+  <div class="geo-circle c1"></div>
+  <div class="slide-inner">
+    <div class="slide-number fade-up">BUSINESS MODEL A</div>
+
+    <div class="model-header fade-up fade-up-delay-1">
+      <div class="model-badge a">A</div>
+      <div>
+        <h2 class="slide-title" style="margin-bottom: 4px; font-size: 34px;">海外向け不動産販売ツール制作</h2>
+        <p style="color: var(--text-secondary); font-size: 15px;">Cross-border Real Estate Sales Tool Production</p>
+      </div>
+    </div>
+
+    <p class="slide-subtitle fade-up fade-up-delay-2" style="margin-bottom: 28px;">
+      既存の制作力を活かし、海外投資家・購入者に向けた高品質な多言語販売ツールを提供。<br>
+      物件の魅力だけでなく、エリアの将来性や投資価値を的確に伝える。
+    </p>
+
+    <div class="model-features fade-up fade-up-delay-3">
+      <div class="feature-item">
+        <h4>🌐 多言語販売パンフレット</h4>
+        <p>英語・中国語（繁体/簡体）・韓国語対応。文化的コンテキストを理解した翻訳・デザインで、各市場に最適化したツールを制作。</p>
+      </div>
+      <div class="feature-item">
+        <h4>🎬 海外投資家向けプレゼンテーション</h4>
+        <p>投資利回り、将来予測、エリア分析を含むインベスターデッキを制作。海外展示会やオンライン商談で即座に使えるフォーマット。</p>
+      </div>
+      <div class="feature-item">
+        <h4>🏠 バーチャルツアー・3Dウォークスルー</h4>
+        <p>現地に来られない海外顧客向けに、没入感のあるVRツアーやインタラクティブ3D体験を提供。タイムゾーンを超えた販売を実現。</p>
+      </div>
+      <div class="feature-item">
+        <h4>📊 海外展示会マテリアル一式</h4>
+        <p>MIPIM、Cityscape等の国際不動産展示会向けブース設計、プレゼン資料、ノベルティまで一活制作対応。</p>
+      </div>
+    </div>
+
+    <div class="flow-diagram fade-up fade-up-delay-4">
+      <div class="flow-step">
+        <div class="flow-step-title">ヒアリング</div>
+        <div class="flow-step-desc">ターゲット市場分析</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-step-title">戦略設計</div>
+        <div class="flow-step-desc">訴求軸の策定</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-step-title">制作</div>
+        <div class="flow-step-desc">多言語ツール制作</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step highlight">
+        <div class="flow-step-title">展開</div>
+        <div class="flow-step-desc">海外市場へ配信</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================
+     SLIDE 8: 事業モデルB
+     ============================ -->
+<section class="slide" id="slide-8">
+  <div class="geo-circle c3"></div>
+  <div class="slide-inner">
+    <div class="slide-number fade-up">BUSINESS MODEL B</div>
+
+    <div class="model-header fade-up fade-up-delay-1">
+      <div class="model-badge b">B</div>
+      <div>
+        <h2 class="slide-title" style="margin-bottom: 4px; font-size: 34px;">AI不動産販売ツール生成サービス</h2>
+        <p style="color: var(--text-secondary); font-size: 15px;">AI-Powered Real Estate Sales Tool Generation</p>
+      </div>
+    </div>
+
+    <p class="slide-subtitle fade-up fade-up-delay-2" style="margin-bottom: 20px;">
+      物件情報を入力するだけで、多言語の販売コンテンツをAIが自動生成。<br>
+      制作期間とコストを劇的に削減しながら、品質と一貫性を維持するSaaS型サービス。
+    </p>
+
+    <!-- ダッシュボース画像 + メトリクス -->
+    <div class="ai-demo-container fade-up fade-up-delay-3">
+      <div class="ai-demo-visual">
+        <img src="images/ai_dashboard.png" alt="AI販売ツール ダッシュボード">
+        <div class="demo-badge">● LIVE DEMO</div>
+      </div>
+      <div>
+        <div class="ai-metrics">
+          <div class="ai-metric-card">
+            <div class="ai-metric-icon">⚡</div>
+            <div class="ai-metric-value">90%</div>
+            <div class="ai-metric-label">制作時間を削減<br>数週間 → 数時間へ</div>
+          </div>
+          <div class="ai-metric-card">
+            <div class="ai-metric-icon">🌐</div>
+            <div class="ai-metric-value">5言語</div>
+            <div class="ai-metric-label">同時翻訳対応<br>EN / CN / KR / TW / VN</div>
+          </div>
+          <div class="ai-metric-card">
+            <div class="ai-metric-icon">💰</div>
+            <div class="ai-metric-value">1/3</div>
+            <div class="ai-metric-label">制作コスト圧縮<br>従来比 約67%削減</div>
+          </div>
+          <div class="ai-metric-card">
+            <div class="ai-metric-icon">📈</div>
+            <div class="ai-metric-value">2.4x</div>
+            <div class="ai-metric-label">反響率向上<br>データ最適化による成果</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Before/After比較 -->
+    <div class="ai-comparison fade-up fade-up-delay-3">
+      <div class="ai-comp-box manual">
+        <h4>❌ 従来の制作プロセス</h4>
+        <div class="ai-comp-item"><span>制作期間</span><span class="val">2〜4週間</span></div>
+        <div class="ai-comp-item"><span>多言語対応</span><span class="val">別途発注</span></div>
+        <div class="ai-comp-item"><span>A/Bテスト</span><span class="val">困難</span></div>
+        <div class="ai-comp-item"><span>更新・修正</span><span class="val">都度依頼</span></div>
+        <div class="ai-comp-item"><span>1物件あたり</span><span class="val">50〜100万円</span></div>
+      </div>
+      <div class="ai-comp-arrow">→</div>
+      <div class="ai-comp-box ai">
+        <h4>✅ AI SaaSプラットフォーム</h4>
+        <div class="ai-comp-item"><span>制作期間</span><span class="val">数時間</span></div>
+        <div class="ai-comp-item"><span>多言語対応</span><span class="val">5言語同時生成</span></div>
+        <div class="ai-comp-item"><span>A/Bテスト</span><span class="val">自動実行</span></div>
+        <div class="ai-comp-item"><span>更新・修正</span><span class="val">セルフサービス</span></div>
+        <div class="ai-comp-item"><span>1物件あたり</span><span class="val">月額5〜30万円</span></div>
+      </div>
+    </div>
+
+    <!-- AI生成アウトプット例 -->
+    <div class="ai-output-preview fade-up fade-up-delay-4">
+      <div class="ai-output-card">
+        <div class="ai-output-icon">📋</div>
+        <div class="ai-output-title">販売パンフレット</div>
+        <div class="ai-output-desc">物件データから自動レイアウト</div>
+      </div>
+      <div class="ai-output-card">
+        <div class="ai-output-icon">📱</div>
+        <div class="ai-output-title">SNS投稿セット</div>
+        <div class="ai-output-desc">Instagram / WeChat / LINE</div>
+      </div>
+      <div class="ai-output-card">
+        <div class="ai-output-icon">📊</div>
+        <div class="ai-output-title">投資家向けデッキ</div>
+        <div class="ai-output-desc">利回り・将来予測を自動算出</div>
+      </div>
+      <div class="ai-output-card">
+        <div class="ai-output-icon">🌐</div>
+        <div class="ai-output-title">多言語LP</div>
+        <div class="ai-output-desc">ワンクリックでLP公開</div>
+      </div>
+      <div class="ai-output-card">
+        <div class="ai-output-icon">✉️</div>
+        <div class="ai-output-title">メールテンプレート</div>
+        <div class="ai-output-desc">ターゲット別に最適化</div>
+      </div>
+      <div class="ai-output-card">
+        <div class="ai-output-icon">🎬</div>
+        <div class="ai-output-title">動画ナレーション</div>
+        <div class="ai-output-desc">AI音声で多言語動画生成</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================
+     SLIDE 9: 事業モデルC
+     ============================ -->
+<section class="slide" id="slide-9">
+  <div class="slide-inner">
+    <div class="slide-number fade-up">BUSINESS MODEL C</div>
+
+    <div class="model-header fade-up fade-up-delay-1">
+      <div class="model-badge c">C</div>
+      <div>
+        <h2 class="slide-title" style="margin-bottom: 4px; font-size: 34px;">販売センターDX・エリア価値ブランディング</h2>
+        <p style="color: var(--text-secondary); font-size: 15px;">Sales Center DX & Area Value Branding</p>
+      </div>
+    </div>
+
+    <p class="slide-subtitle fade-up fade-up-delay-2" style="margin-bottom: 28px;">
+      物理的な販売センターをデジタル体験の場に変革し、<br>
+      個々の物件を超えた「エリアの価値」そのものをブランディングする。
+    </p>
+
+    <div class="two-col fade-up fade-up-delay-3">
+      <div>
+        <div class="model-features" style="grid-template-columns: 1fr;">
+          <div class="feature-item">
+            <h4>🖥️ デジタル販売センター構築</h4>
+            <p>大型タッチディスプレイ、インタラクティブフロアマップ、AR物件体験を導入。来場者の体験価値を飛躍的に向上。</p>
+          </div>
+          <div class="feature-item">
+            <h4>🏙️ エリアブランディング戦略</h4>
+            <p>物件単体ではなく、街の歴史・文化・将来ビジョンを物語として構築。投資価値の源泉であるエリアそのものの魅力を可視化。</p>
+          </div>
+          <div class="feature-item">
+            <h4>🌐 スマートシティ連携</h4>
+            <p>自治体・デベロッパーと連携し、スマートシティ構想に基づく地域情報をリアルタイムに発信するデジタルサイネージ運用。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="two-col-visual">
+        <img src="images/sales_center_dx.png" alt="販売センターDXイメージ" style="opacity: 0.9;">
+      </div>
+    </div>
+
+    <div class="key-message fade-up fade-up-delay-4">
+      物件を売る広告から、都市の価値を売る戦略へ。
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================
+     SLIDE 10: 収益モデル
+     ============================ -->
+<section class="slide" id="slide-10">
+  <div class="geo-circle c2"></div>
+  <div class="slide-inner">
+    <div class="slide-number fade-up">SECTION 06</div>
+    <h2 class="slide-title fade-up fade-up-delay-1">収益モデル</h2>
+    <p class="slide-subtitle fade-up fade-up-delay-2">
+      3つの事業モデルが組み合わさることで、プロジェクト型収益とリカーリング収益の<br>
+      バランスの取れた収益構造を構築します。
+    </p>
+
+    <div class="revenue-visual fade-up fade-up-delay-3">
+      <div class="donut-chart">
+        <svg width="180" height="180" viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="70" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="24"/>
+          <circle cx="90" cy="90" r="70" fill="none" stroke="#c8a96e" stroke-width="24"
+            stroke-dasharray="176 264" stroke-dashoffset="0" stroke-linecap="round"/>
+          <circle cx="90" cy="90" r="70" fill="none" stroke="#4ecdc4" stroke-width="24"
+            stroke-dasharray="110 330" stroke-dashoffset="-176" stroke-linecap="round"/>
+          <circle cx="90" cy="90" r="70" fill="none" stroke="#9b8ec4" stroke-width="24"
+            stroke-dasharray="154 286" stroke-dashoffset="-286" stroke-linecap="round"/>
+        </svg>
+        <div class="donut-center">
+          <div class="value">3年目</div>
+          <div class="label">収益目標</div>
+        </div>
+      </div>
+      <div class="donut-legend">
+        <div class="legend-item">
+          <div class="legend-color" style="background: var(--gold);"></div>
+          <span>モデルA: 販売ツール制作</span>
+          <span class="legend-percentage">40%</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: var(--teal);"></div>
+          <span>モデルB: AI SaaSサービス</span>
+          <span class="legend-percentage">25%</span>
+        </div>
+        <div class="legend-item">
+          <div class="legend-color" style="background: var(--purple);"></div>
+          <span>モデルC: DX・ブランディング</span>
+          <span class="legend-percentage">35%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pricing-grid fade-up fade-up-delay-4">
+      <div class="pricing-card">
+        <div class="pricing-model">MODEL A</div>
+        <div class="pricing-title">販売ツール制作</div>
+        <div class="pricing-amount">300〜1,000<span style="font-size: 16px;">万円</span></div>
+        <div class="pricing-range">プロジェクト単価</div>
+        <ul class="pricing-features">
+          <li>多言語パンフレット一式</li>
+          <li>投資家向けプレゼン資料</li>
+          <li>バーチャルツアー制作</li>
+          <li>展示会マテリアル</li>
+        </ul>
+      </div>
+      <div class="pricing-card featured">
+        <div class="pricing-model">MODEL B</div>
+        <div class="pricing-title">AI SaaS</div>
+        <div class="pricing-amount">5〜30<span style="font-size: 16px;">万円/月</span></div>
+        <div class="pricing-range">月額リカーリング</div>
+        <ul class="pricing-features">
+          <li>AI自動コンテンツ生成</li>
+          <li>多言語変換・最適化</li>
+          <li>反響データ分析</li>
+          <li>カスタムブランドテンプレート</li>
+        </ul>
+      </div>
+      <div class="pricing-card">
+        <div class="pricing-model">MODEL C</div>
+        <div class="pricing-title">DX・ブランディング</div>
+        <div class="pricing-amount">500〜3,000<span style="font-size: 16px;">万円</span></div>
+        <div class="pricing-range">構築費 + 運用保守</div>
+        <ul class="pricing-features">
+          <li>販売センター設計・構築</li>
+          <li>エリアブランド戦略策定</li>
+          <li>デジタルサイネージ制作</li>
+          <li>運用保守・更新サポート</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================
+     SLIDE 11: 実行ロードマップ
+     ============================ -->
+<section class="slide" id="slide-11">
+  <div class="geo-circle c3"></div>
+  <div class="slide-inner">
+    <div class="slide-number fade-up">SECTION 07</div>
+    <h2 class="slide-title fade-up fade-up-delay-1">実行ロードマップ</h2>
+    <p class="slide-subtitle fade-up fade-up-delay-2">
+      段階的なアプローチにより、リスクを最小化しながら事業を立ち上げます。<br>
+      既存案件を活用したパイロットから開始し、段階的にスケールさせていきます。
+    </p>
+
+    <div class="two-col fade-up fade-up-delay-3">
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-phase">PHASE 1 — 0〜6ヶ月</div>
+          <div class="timeline-title">基盤構築期</div>
+          <ul class="timeline-tasks">
+            <li>専任チーム編成（2〜3名）</li>
+            <li>海外不動産市場リサーチ</li>
+            <li>多言語制作パートナー開拓</li>
+            <li>パイロット案件の獲得（1〜2件）</li>
+            <li>AI販売ツールのプロトタイプ開発</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-phase">PHASE 2 — 6〜12ヶ月</div>
+          <div class="timeline-title">事業展開期</div>
+          <ul class="timeline-tasks">
+            <li>モデルA本格稼働（案件獲得 5件〜）</li>
+            <li>モデルB SaaSベータ版リリース</li>
+            <li>海外不動産展示会への初出展</li>
+            <li>海外エージェントとのパートナーシップ構築</li>
+            <li>事例・実績のマーケティング展開</li>
+          </ul>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-phase">PHASE 3 — 12〜24ヶ月</div>
+          <div class="timeline-title">拡大・確立期</div>
+          <ul class="timeline-tasks">
+            <li>全モデル本格展開</li>
+            <li>モデルC 販売センターDX案件獲得</li>
+            <li>海外拠点（台北/シンガポール）検討</li>
+            <li>チーム拡大（5〜8名体制）</li>
+            <li>年間売上目標 1.5億円達成</li>
+          </ul>
+        </div>
+      </div>
+
+      <div>
+        <div class="section-label">売上成長シナリオ</div>
+        <div class="bar-chart" id="revenueChart" style="height: 240px;">
+          <div class="bar-wrapper">
+            <div class="bar-value">2,000万</div>
+            <div class="bar gold" data-height="16" style="height: 0%;"></div>
+            <div class="bar-label">1年目</div>
+          </div>
+          <div class="bar-wrapper">
+            <div class="bar-value">7,000万</div>
+            <div class="bar teal" data-height="46" style="height: 0%;"></div>
+            <div class="bar-label">2年目</div>
+          </div>
+          <div class="bar-wrapper">
+            <div class="bar-value">1.5億</div>
+            <div class="bar purple" data-height="100" style="height: 0%;"></div>
+            <div class="bar-label">3年目</div>
+          </div>
+        </div>
+        <p style="text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 12px;">※数値は目標シナリオです</p>
+
+        <div class="card" style="margin-top: 28px;">
+          <div class="card-title">投資対効果（ROI）</div>
+          <div class="card-desc" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px;">
+            <div>
+              <div style="font-size: 12px; color: var(--text-muted);">初期投資</div>
+              <div style="font-size: 20px; font-weight: 700; color: var(--gold); font-family: 'Inter', sans-serif;">3,000万円</div>
+            </div>
+            <div>
+              <div style="font-size: 12px; color: var(--text-muted);">回収見込み</div>
+              <div style="font-size: 20px; font-weight: 700; color: var(--teal); font-family: 'Inter', sans-serif;">18ヶ月</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================
+     SLIDE 12: まとめ
+     ============================ -->
+<section class="slide" id="slide-12">
+  <div class="geo-circle c1"></div>
+  <div class="geo-circle c2"></div>
+  <div class="slide-inner" style="max-width: 900px;">
+    <div class="slide-number fade-up">CONCLUSION</div>
+    <h2 class="slide-title fade-up fade-up-delay-1" style="text-align: center;">
+      まとめ
+    </h2>
+    <p class="slide-subtitle fade-up fade-up-delay-2" style="text-align: center; margin-left: auto; margin-right: auto;">
+      私たちは今、事業の次のステージに進むための大きな転換点に立っています。
+    </p>
+
+    <div class="fade-up fade-up-delay-3">
+      <div class="key-message-card">
+        <div class="msg-number">MESSAGE 01</div>
+        <p>不動産広告をつくる会社から、<br><strong style="color: var(--gold);">不動産価値を市場に接続する会社</strong>へ。</p>
+      </div>
+      <div class="key-message-card">
+        <div class="msg-number">MESSAGE 02</div>
+        <p>福岡・九州の不動産価値を、<br><strong style="color: var(--gold);">アジア市場に翻訳する。</strong></p>
+      </div>
+      <div class="key-message-card">
+        <div class="msg-number">MESSAGE 03</div>
+        <p>物件を売る広告から、<br><strong style="color: var(--gold);">都市の価値を売る戦略</strong>へ。</p>
+      </div>
+      <div class="key-message-card">
+        <div class="msg-number">MESSAGE 04</div>
+        <p>制作受託から、<br><strong style="color: var(--gold);">販売戦略・海外展開・DX支援</strong>へ拡張する。</p>
+      </div>
+    </div>
+
+    <div class="summary-cta fade-up fade-up-delay-4">
+      <h3>次のアクション</h3>
+      <p>
+        本提案の詳細討議および<br>
+        パイロットプロジェクトの選定に向けた<br>
+        ミーティングの設定をお願いいたします。
+      </p>
+      <div style="margin-top: 24px; display: flex; justify-content: center; gap: 24px; font-size: 13px; color: var(--text-muted);">
+        <span>📅 2026年5月スタート目標</span>
+        <span>👥 事業開発チーム</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ============================
+     JAVASCRIPT
+     ============================ -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // ============================
+  // Intersection Observer for animations
+  // ============================
+  const observerOptions = {
+    root: null,
+    rootMargin: '0px',
+    threshold: 0.15
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ============================
+  // Active slide tracking
+  // ============================
+  const slides = document.querySelectorAll('.slide');
+  const dots = document.querySelectorAll('.nav-dot');
+  const counter = document.getElementById('currentSlide');
+
+  const slideObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const slideId = entry.target.id;
+        const slideNum = slideId.replace('slide-', '');
+        
+        // Update dots
+        dots.forEach(dot => dot.classList.remove('active'));
+        const activeDot = document.querySelector(`[data-slide="${slideNum}"]`);
+        if (activeDot) activeDot.classList.add('active');
+        
+        // Update counter
+        counter.textContent = slideNum.padStart(2, '0');
+
+        // Trigger chart animations
+        animateChartsInSlide(entry.target);
+        animateCountersInSlide(entry.target);
+      }
+    });
+  }, { root: null, rootMargin: '0px', threshold: 0.3 });
+
+  slides.forEach(slide => slideObserver.observe(slide));
+
+  // ============================
+  // Nav dot click
+  // ============================
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const slideNum = dot.dataset.slide;
+      const target = document.getElementById(`slide-${slideNum}`);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+  });
+
+  // ============================
+  // Keyboard navigation
+  // ============================
+  let currentSlideIndex = 0;
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === ' ') {
+      e.preventDefault();
+      if (currentSlideIndex < slides.length - 1) {
+        currentSlideIndex++;
+        slides[currentSlideIndex].scrollIntoView({ behavior: 'smooth' });
+      }
+    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (currentSlideIndex > 0) {
+        currentSlideIndex--;
+        slides[currentSlideIndex].scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  });
+
+  // Keep currentSlideIndex in sync with scroll
+  const indexObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const idx = Array.from(slides).indexOf(entry.target);
+        if (idx !== -1) currentSlideIndex = idx;
+      }
+    });
+  }, { threshold: 0.5 });
+
+  slides.forEach(slide => indexObserver.observe(slide));
+
+  // ============================
+  // Animate bar charts
+  // ============================
+  const animatedCharts = new Set();
+
+  function animateChartsInSlide(slide) {
+    const chartId = slide.id;
+    if (animatedCharts.has(chartId)) return;
+
+    // Bar charts (height-based)
+    const bars = slide.querySelectorAll('.bar[data-height]');
+    // Expansion metric bars (width-based)
+    const metricFills = slide.querySelectorAll('.exp-card-metric-fill[data-width]');
+
+    if (bars.length === 0 && metricFills.length === 0) return;
+    animatedCharts.add(chartId);
+
+    bars.forEach((bar, index) => {
+      setTimeout(() => {
+        bar.style.height = bar.dataset.height + '%';
+      }, index * 100);
+    });
+
+    metricFills.forEach((fill, index) => {
+      setTimeout(() => {
+        fill.style.width = fill.dataset.width + '%';
+      }, index * 120);
+    });
+  }
+
+  // ============================
+  // Animate number counters
+  // ============================
+  const animatedCounters = new Set();
+
+  function animateCountersInSlide(slide) {
+    const counters = slide.querySelectorAll('[data-count]');
+    if (counters.length === 0) return;
+
+    const slideId = slide.id;
+    if (animatedCounters.has(slideId)) return;
+    animatedCounters.add(slideId);
+
+    counters.forEach(el => {
+      const target = parseFloat(el.dataset.count);
+      const isFloat = String(target).includes('.');
+      const duration = 1500;
+      const startTime = performance.now();
+
+      function update(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3); // ease-out cubic
+        const current = target * eased;
+
+        if (isFloat) {
+          el.textContent = current.toFixed(1);
+        } else {
+          el.textContent = Math.round(current).toLocaleString();
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(update);
+        }
+      }
+
+      requestAnimationFrame(update);
+    });
+  }
+});
+</script>
+
+</body>
+</html>
